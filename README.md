@@ -4,9 +4,16 @@
 
 这是我长期用来备考数学一的网页笔记和实验台。我借助 AI 把高数、线代和概率里容易看懂却做错的步骤，整理成能改参数、看图和回到真题的练习。
 
+[![选函数 D，沿抛物线靠近原点，读数保持在 0.50000。再换一条直线，看看结果是否相同。](./docs-preview/screen.jpg)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html#t1-fn)
+
+*页面截图 · 选函数 D，沿抛物线靠近原点，读数保持在 0.50000。再换一条直线，看看结果是否相同。 点击图片进入页面。*
+
+<details>
+<summary>展开图解</summary>
+
 [![从直线和抛物线靠近原点，得到不同极限](./docs-preview/guide.svg)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html#t1-fn)
 
-*点图进入二重极限实验台。图为操作示意。*
+</details>
 
 **沿每条直线趋近原点，结果全是 0。能断定二重极限等于 0 吗？**
 
