@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """核对 408 笔记里写到的选项字母与题库答案是否一致；打印题库答案供人工比对。"""
 import glob,os,re,sys
-R='/Users/zyx/Downloads/新威考研-资料/11408相关'
+R = os.environ.get('REVIEW_ROOT') or os.path.abspath(os.path.join(
+    os.path.dirname(__file__), '..', '..', '..', '..'))
 sys.path.insert(0,R+'/408/复盘中心/术式408/_build')
 import qbank
 B=qbank.load();H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

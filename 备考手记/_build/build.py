@@ -176,7 +176,7 @@ def day_html(day,idp=''):
 SHELL='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%(t)s</title>
 <link rel="stylesheet" href="../重读报/assets/katex/katex.min.css"><link rel="stylesheet" href="notes.css?v=%(v)s"></head><body class="%(c)s">%(b)s
 <script src="../重读报/assets/katex/katex.min.js"></script><script src="notes.js?v=%(v)s"></script></body></html>'''
-VER='4'
+VER='5'
 def page(t,b,c=''): return SHELL%dict(t=t,b=b,c=c,v=VER)
 def done_days(): return sorted({int(os.path.basename(f)[1:3]) for f in glob.glob(os.path.join(SRC,'d??_*.txt'))})
 def build():

@@ -19,6 +19,18 @@
   document.querySelectorAll('.sheet.m').forEach(renderMath);
   var ft=document.getElementById('ft');
   if(ft){
+    // 旧链接使用 #day01；汇总模板的实际编号带 a 前缀，两种链接均可定位。
+    document.querySelectorAll('a[href^="#day"]').forEach(function(a){
+      var target=document.getElementById('a'+a.hash.slice(1));
+      if(target)a.href='#'+target.id;
+    });
+    function jumpToDay(){
+      if(!/^#day\d{2}$/.test(location.hash))return;
+      var target=document.getElementById('a'+location.hash.slice(1));
+      if(target)target.scrollIntoView();
+    }
+    window.addEventListener('load',jumpToDay);
+    window.addEventListener('hashchange',jumpToDay);
     ft.addEventListener('click',function(e){
       var f=e.target.getAttribute&&e.target.getAttribute('data-f');if(!f)return;
       ft.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===e.target);});

@@ -2,7 +2,8 @@
 """模拟学生的日程。读法按零基础算：中心标称时长的约两倍。周一到周六学新内容，周日只复盘。"""
 import datetime,os,re,sys
 EXAM=datetime.date(2026,12,19);START=datetime.date(2026,11,2)
-ROOT='/Users/zyx/Downloads/新威考研-资料/11408相关'
+ROOT = os.environ.get('REVIEW_ROOT') or os.path.abspath(os.path.join(
+    os.path.dirname(__file__), '..', '..', '..', '..'))
 SUBJ={'math':dict(name='数学',slot='上午',time='08:30–11:30',hrs=3.0,total=37,unit='期',src='重读报'),
       'cs':dict(name='408',slot='下午',time='14:00–17:30',hrs=3.5,total=52,unit='话',src='术式408'),
       'en':dict(name='英语',slot='晚上',time='19:00–20:30',hrs=1.5,total=18,unit='篇',src='英语新版'),

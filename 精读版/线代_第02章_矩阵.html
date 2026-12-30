@@ -57,6 +57,7 @@ table.mx td.piv{background:var(--green-soft);color:var(--green);font-weight:700;
 .nd.quiz.on .body{filter:none}
 @media (max-width:560px){ .netgrid{grid-template-columns:1fr} }
 </style>
+<script defer src="../local-references.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1170,7 +1171,7 @@ table.mx td.piv{background:var(--green-soft);color:var(--green);font-weight:700;
     <span class="ans">答案：$r_1\le r_3\le r_2$，选 (B)。</span><br>
     <span style="color:var(--amber)"><b>这题不需要算任何具体数</b>，全靠"左乘可逆阵不改变秩"把三个分块阵化成对角形，再比 $r(\boldsymbol{AB})$ 与 $r(\boldsymbol{ABAB})$ 的大小。</span></div></div>
 
-  <div class="eg"><div class="q"><span class="no">强 4.5 / 强 4.6 / 强 4.7</span>
+  <div class="eg" id="eg47"><div class="q"><span class="no">强 4.5 / 强 4.6 / 强 4.7</span>
     (a) $\boldsymbol A_{m\times n},\boldsymbol B_{n\times m}$，$\boldsymbol C$ 为 $n$ 阶可逆，$r(\boldsymbol A)=r\lt n$，$\boldsymbol A(\boldsymbol C+\boldsymbol{BA})=\boldsymbol O$，求 $r(\boldsymbol C+\boldsymbol{BA})$。<br>
     (b) $n$ 阶 $\boldsymbol A,\boldsymbol B,\boldsymbol C$ 满足 $r(\boldsymbol A)+r(\boldsymbol B)+r(\boldsymbol C)=r(\boldsymbol{ABC})+2n$，判断 ① $r(\boldsymbol{ABC})+n=r(\boldsymbol{AB})+r(\boldsymbol C)$；② $r(\boldsymbol{AB})+n=r(\boldsymbol A)+r(\boldsymbol B)$；③ $r(\boldsymbol A)=r(\boldsymbol B)=r(\boldsymbol C)=n$；④ $r(\boldsymbol{AB})=r(\boldsymbol{BC})=n$。<br>
     (c) $r(\boldsymbol{AB})=r(\boldsymbol B)$，证明对任意 $\boldsymbol C_{s\times t}$ 有 $r(\boldsymbol{ABC})=r(\boldsymbol{BC})$。</div>

@@ -2,7 +2,8 @@
 """写笔记前读源材料（紧凑）。rd.py math 1 2 | cs 3 4 | po 马原_第2章 | en 2018_T1 [字数]"""
 import glob,json,re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-R='/Users/zyx/Downloads/新威考研-资料/11408相关'
+R = os.environ.get('REVIEW_ROOT') or os.path.abspath(os.path.join(
+    os.path.dirname(__file__), '..', '..', '..', '..'))
 def strip(s):
     s=re.sub(r'<(script|style)\b.*?</\1>','',s,flags=re.S);s=re.sub(r'<svg\b.*?</svg>','[图]',s,flags=re.S)
     s=re.sub(r'</(p|div|li|tr|h\d|section|table|ul|details|summary)>','\n',s);s=re.sub(r'<br\s*/?>','\n',s);s=re.sub(r'<[^>]+>','',s)

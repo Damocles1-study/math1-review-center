@@ -1,2 +1,12 @@
 .DS_Store
 精读版/_讲义笔记/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+playwright-report/
+test-results/
