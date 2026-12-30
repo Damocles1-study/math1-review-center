@@ -1,46 +1,55 @@
 # 数学一复盘中心
 
-[按章节精读](https://damocles1-study.github.io/math1-review-center/) · [动手试二重极限](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html#t1-fn) · [读重读报](https://damocles1-study.github.io/math1-review-center/重读报/) · [套卷练习](https://damocles1-study.github.io/math1-review-center/重读报/真题套卷.html)
+**[立即在线体验 · 换一条路径](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html?example=parabola#t1-fn)** · [全部章节](https://damocles1-study.github.io/math1-review-center/) · [重读报](https://damocles1-study.github.io/math1-review-center/重读报/) · [套卷练习](https://damocles1-study.github.io/math1-review-center/重读报/真题套卷.html)
 
-这是我长期用来备考数学一的网页笔记和实验台。我借助 AI 把高数、线代和概率里容易看懂却做错的步骤，整理成能改参数、看图和回到真题的练习。
+这是我备考时长期使用的数学笔记。遇到一句「显然」却写不出下一步，我会把它拆成一个可以改参数的实验，再回到纸上补全证明。页面和验证脚本借助 AI 开发。
 
-[![选函数 D，沿抛物线靠近原点，读数保持在 0.50000。再换一条直线，看看结果是否相同。](./docs-preview/screen.jpg)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html#t1-fn)
+[![选择抛物线后，左边画出靠近原点的路径，右边显示不同参数对应的极限](docs/screenshots/parabola.png)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html?example=parabola#t1-fn)
 
-*页面截图 · 选函数 D，沿抛物线靠近原点，读数保持在 0.50000。再换一条直线，看看结果是否相同。 点击图片进入页面。*
+同一个函数，沿 [直线](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html?example=line#t1-fn) 靠近原点得到 0，换成图中的抛物线却得到 1/2。只要这两条路径的结果不同，就能断定二重极限不存在。
 
-<details>
-<summary>展开图解</summary>
+## 采样表最后一格，能当作极限吗？
 
-[![从直线和抛物线靠近原点，得到不同极限](./docs-preview/guide.svg)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html#t1-fn)
+在 [变阶路径实验](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html?example=critical#t1-fn) 中，把滑块从 2.99 调到 3，再调到 3.10。七个有限样本看起来相差不远，极限却依次为 0、1 和正无穷。
 
-</details>
+[![变阶路径参数为 3.10，采样表的末项为 6.30957，解析结果为正无穷](docs/screenshots/critical.png)](https://damocles1-study.github.io/math1-review-center/精读版/第13章_多元函数微分学.html?example=critical#t1-fn)
 
-**沿每条直线趋近原点，结果全是 0。能断定二重极限等于 0 吗？**
+在图中的路径上令 `x = t > 0`，分母恰好等于 `t^m`，分子与 `t³` 等价。决定极限的是 `t^(3-m)`。表中 6.30957 是在 `t = 10⁻⁸` 处算出的函数值。
 
-在第 13 章「特殊路径法实验台」选习题 13.1 的 D 项，先拖动直线斜率，再换成抛物线，把参数设为 1。右图会显示这条路径上的极限为 1/2。两条路径就足够推翻原来的猜想。试着在纸上代入这两条路径，把图里的现象写成证明。
+这也是实验台修过的一个错误。早期版本已将[整条路径无定义的情况](https://github.com/Damocles1-study/math1-review-center/commit/d2c7258fea4a5c3bd232420f20aada6304e7cd7f)单独处理，但仍有慢收敛或慢发散的路径会把最后一个样本当成极限。现在[解析判定](精读版/path-limits.js)负责图上的结论，采样表保留原始读数。它只覆盖页面给出的五个函数和三族路径。
 
-## 备考中逐步调整的功能
+## 再试三个实验
 
-这里起初只有公式排版样例和专题卡。加入交互实验后，还得处理数值计算容易混淆的情况。例如，一条路径上函数根本没有定义，不能把它计作发散。后来的一轮复习材料整理成 37 期「重读报」，把历年试题对应到具体期数。做完一套，可以沿着失分项回到原来的讲解，再用每期末尾的实战题检查是否掌握了同一个方法。
+### 拖一根向量，找矩阵的特征方向
 
-[专题卡样板](https://github.com/Damocles1-study/math1-review-center/commit/733c103d075dc0a5c60ee07055cfb5ed562eee9d) · [路径实验修正](https://github.com/Damocles1-study/math1-review-center/commit/d2c7258fea4a5c3bd232420f20aada6304e7cd7f) · [试题对应到期](https://github.com/Damocles1-study/math1-review-center/commit/6a360bdd955d6271536d4381eb052b5e2588bee2) · [套卷知识点](https://github.com/Damocles1-study/math1-review-center/commit/725d444526b0cce5af24019ffadaa91fae73af2f)
+[![选择实对称矩阵并吸附到特征方向，左边比较向量，右边显示单位圆变形](docs/screenshots/symmetric.png)](https://damocles1-study.github.io/math1-review-center/精读版/线代_第05章_特征值与特征向量.html?example=symmetric#tool-geo)
 
-## 试一试，部分和几乎不变就能判收敛吗？
+图里的红色向量和蓝色向量同向，长度是它的 4 倍。取消「吸附到特征方向」，拖离绿色虚线，观察夹角和右侧椭圆。
 
-打开[第 16 章「分界线实验台」](https://damocles1-study.github.io/math1-review-center/精读版/第16章_无穷级数.html#tl-edge)，比较通项为 `1 / (n · g(n))` 的两条级数，都从 `n = 2` 开始求和。
+### 把一块面积搬到标准正态分布上
 
-1. 选择 `g = ln n`，把滑块从 3 拖到 6，观察求和上限从一千增至一百万时，部分和如何变化。
-2. 换成 `g = (ln n)²`，重复操作，再用积分判别法核对两组结果。
-3. 第一组发散，第二组收敛。有限项的计算能展示增长有多慢，要判断无穷多项的行为，还需说明判别法为什么适用。
+[![正态分布标准化前后，两张图的阴影面积均约为 0.818595](docs/screenshots/normal.png)](https://damocles1-study.github.io/math1-review-center/精读版/概率_第02章_一维随机变量及其分布.html?example=normal#normal)
 
-再打开[中值定理与级数判别卡](https://damocles1-study.github.io/math1-review-center/卡库_中值定理与级数判别.html)，点「抽 5 张自测」，先说出适用条件，再对照结论。
+均值为 2、标准差为 1.5 时，区间 `[-1, 3.5]` 对应标准化后的 `[-2, 1]`。把右端点拖到 5，页面会提示怎样用对称性少查一次表。
 
-## 本地打开
+### 求到一百万，部分和小的反而发散
 
-下载并解压整个仓库，用浏览器打开根目录的 `index.html`，保留讲义、脚本、图片及字体的目录结构。
+[![级数实验台列出六种增长速度，选中对数项后显示积分判别的推导](docs/screenshots/series.png)](https://damocles1-study.github.io/math1-review-center/精读版/第16章_无穷级数.html?example=log#tl-edge)
 
-部分精读页通过网络加载 KaTeX。若公式显示为带美元符号的源码，先检查资源是否加载成功。「备考手记」中的答题记录用于演示复习过程，个人成绩请以自己的作答和自评为准。
+从第 2 项加到第 1,000,000 项，`1/(n ln n)` 的部分和约为 3.4205，`1/n^1.01` 却达到 12.4816。前者发散，后者收敛。换成 `g = (ln n)²`，再看积分判别法给出的理由。
 
-## 同一套备考工具
+## 做错以后，怎样找到漏掉的那一步
 
-[408](https://damocles1-study.github.io/kaoyan-408/) · [英语一](https://damocles1-study.github.io/kaoyan-english/) · [政治](https://damocles1-study.github.io/kaoyan-politics/)
+最初的[专题卡](https://github.com/Damocles1-study/math1-review-center/commit/733c103d075dc0a5c60ee07055cfb5ed562eee9d)收了 22 张中值定理与级数判别卡。查结论很快，但读过完整解答后，很难再判断自己能否想出第一步。后来把部分大题的讲解拆成[先想、再写、最后校对](https://github.com/Damocles1-study/math1-review-center/commit/7a794ba47a2330ad4295a0248e1c7a1f12f99680)，读完思路就能合上页面试写。
+
+复习到套卷阶段，问题又变成了「这一分该回哪儿补」。[重读报的 37 期内容和套卷建立了对应关系](https://github.com/Damocles1-study/math1-review-center/commit/6a360bdd955d6271536d4381eb052b5e2588bee2)。做完一套，沿失分项回到相关期数，翻到当期实战，再做一次同类练习。
+
+## 本地查看与复算
+
+在已有源码根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，浏览器打开 `http://127.0.0.1:8000/`。网页使用原生 JavaScript、Canvas 和 SVG。部分章节从 jsDelivr 加载 KaTeX，首次打开需联网。
+
+- `node tests/path-limits.cjs` 检查路径极限和非法参数，无需安装依赖。
+- 可选的浏览器回归需 Node.js、Chrome 和 Playwright。在独立工作副本中执行 `npm install --no-save --package-lock=false playwright`，保持本地服务运行，再执行 `node tests/experiments.cjs`。
+- 另有两组 Python 复算。新建虚拟环境后运行 `python3 -m pip install -r requirements-checks.txt`，分别执行 `python3 重读报/_build/verify.py` 和 `python3 重读报/_build/verify_q.py`。它们检查部分例题和练习的计算结果，无法替代概念判断与证明的人工核对。
+
+重读报的进度存在当前浏览器的 localStorage 中，切换设备或站点地址后不会自动同步。「备考手记」采用模拟学习记录。截图取自 Chrome 中实际操作的实验台。站内引用的教材与试题归原权利人所有，外部本地资料在线仅显示出处。
