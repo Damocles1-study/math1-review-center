@@ -8,7 +8,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredClasses:['nokatex']})"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 /* ===== 本章专属：路径法实验台 / 可微性显微镜 / 拉格朗日相切台 ===== */
 .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
@@ -17,6 +17,7 @@
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .ctl button{font:inherit;font-size:.82rem;padding:4px 13px;border-radius:8px;cursor:pointer;
   border:1px solid var(--line);background:var(--card);color:var(--muted)}
+#t1-fn button{flex:1 0 auto;padding-inline:7px}
 .ctl button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:700}
 .ctl button:hover{filter:brightness(.96)}
 .ctl label{font-size:.8rem;color:var(--muted);min-width:9.5em}
@@ -247,7 +248,7 @@ td.good{color:var(--green);font-weight:700}
     <h4>🧭 特殊路径法实验台</h4>
     <div class="hint">选一个函数，再选一条路径，看看沿这条路径趋于原点时函数值收敛到哪儿。
       <b>右侧的"路径谱"把 $k$（或路径的阶）从小扫到大</b>——谱线是<u>一条水平直线</u>说明沿这一族路径极限都一样（否定不了），
-      谱线<u>随参数变化</u>就当场否定了二重极限。<b>所有数值都是沿路径把 $t$ 从 $10^{-2}$ 一路取到 $10^{-8}$ 实算出来的（每条谱线 181 个参数 × 7 个 $t$），不是解析代入。</b><br>
+      谱线<u>随参数变化</u>就当场否定了二重极限。<b>谱线由五个函数的解析式计算。下方表格另外取 $t=10^{-2}$ 到 $10^{-8}$ 的七个样本，方便对照趋近过程。</b><br>
       <span style="color:var(--red)">⚠️ 注意"水平直线"只说明<u>这一族</u>路径否定不了，不等于极限存在</span>——
       本台的 D、E 两题就是<b>沿直线全是水平线、换成抛物线／变阶路径立刻变脸</b>。</div>
     <div class="ctl" id="t1-fn">
@@ -263,12 +264,12 @@ td.good{color:var(--green);font-weight:700}
       <button data-p="var">变阶 $y=-x^2+x^m$</button>
     </div>
     <div class="ctl">
-      <label id="t1-plab">路径参数 k</label>
+      <label id="t1-plab" for="t1-k">路径参数 k</label>
       <input type="range" id="t1-k" min="-300" max="300" value="100">
       <span class="val" id="t1-kv">k = 1.00</span>
     </div>
     <div class="scene"><svg id="t1-svg" viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg"></svg></div>
-    <div class="say" id="t1-say"></div>
+    <div class="say" id="t1-say" aria-live="polite"></div>
     <div class="dqwrap"><table class="dq" id="t1-tab"></table></div>
     <span class="verdict" id="t1-verdict"></span>
     <div class="legend2">左图：$xOy$ 平面上的路径（红线）与函数的符号分布（蓝＝正、橙＝负、灰＝接近 0）。
@@ -598,11 +599,11 @@ td.good{color:var(--green);font-weight:700}
 
   <!-- ===== 模块 2：可微性显微镜 ===== -->
   <div class="tool">
-    <h4>🔬 可微性显微镜 · 六个反例函数的方向扫描</h4>
+    <h4>🔬 可微性显微镜 · 七个反例函数的方向扫描</h4>
     <div class="hint">选一个反例函数，本模块<b>同时做四件事</b>：
-      ① 沿 360° 每个方向 $\theta$ 求 $\lim\limits_{r\to0}f(r\cos\theta,r\sin\theta)$，画成<b>方向谱</b>（谱线是水平常数 ⇒ 连续）；
+      ① 沿 360° 每个方向 $\theta$ 求 $\lim\limits_{r\to0}f(r\cos\theta,r\sin\theta)$，画成<b>方向谱</b>（仅凭方向采样不能证明连续）；
       ② 沿两条坐标轴用定义算 $f_x'(0,0),f_y'(0,0)$；
-      ③ 画<b>可微判别谱</b> $\dfrac{\Delta f-f_x'\Delta x-f_y'\Delta y}{\rho}$ 随 $\theta$ 的变化（谱线贴着 0 ⇒ 可微）；
+      ③ 画<b>可微判别谱</b> $\dfrac{\Delta f-f_x'\Delta x-f_y'\Delta y}{\rho}$ 随 $\theta$ 的变化（可微时判别商必须趋于 0）；
       ④ 判 $f_x'$ 在原点是否连续。<b>四行判定表就是关系图上那四个箭头的实测结果。</b></div>
     <div class="ctl" id="t2-fn">
       <button class="on" data-f="cross">十字架（强13.7）</button>
@@ -624,7 +625,7 @@ td.good{color:var(--green);font-weight:700}
     <span class="verdict" id="t2-verdict"></span>
     <div class="legend2">左图＝<b>方向谱</b>（横轴 $\theta\in[0,2\pi)$，纵轴 $f(r\cos\theta,r\sin\theta)$）。右图＝<b>可微判别谱</b>（纵轴那个判别商）。
       <b>把放大倍数往右拖（$r$ 越来越小），看谱线是"塌向一条水平线"还是"纹丝不动地保持起伏"</b>——
-      塌下去就是极限存在，不塌就是不存在。<u>这正是"$\rho$ 趋于 0"这件事的可视化。</u></div>
+      有限采样只能提供线索，极限是否存在还要结合解析式判断。<u>这正是"$\rho$ 趋于 0"这件事的可视化。</u></div>
   </div>
 
   <div class="key"><span class="tag">必记 · 六个反例函数的完整清单（关系图上每个 ⇏ 都有主）</span>
@@ -3469,6 +3470,7 @@ td.good{color:var(--green);font-weight:700}
 
 <!--INSERT-->
 
+<script src="path-limits.js"></script>
 <script>
 /* ===== 模块 1：🧭 特殊路径法实验台　模块 2：🔬 可微性显微镜 ===== */
 (function(){
@@ -3513,33 +3515,32 @@ td.good{color:var(--green);font-weight:700}
          name:function(m){return 'y = −x² + x^'+num(m,2);}}
   };
   var TS=[1e-2,1e-3,1e-4,1e-5,1e-6,1e-7,1e-8];
-  /* 三分类。⚠️ 不能用"末两项之差够小"当收敛判据：
-     像 D 沿 y=−x²+x^2.2 的余项是 O(x^0.2)，收敛极慢（−0.4989→−0.4996→−0.4998），
-     会被误判成发散；而 k=−1 时 y=−x² 使 x²+y≡0，那是路径落在无定义集上，也不是发散。 */
-  function lim1(F,P,par){
-    var vs=[],i;
-    for(i=0;i<TS.length;i++){var p=P.pt(TS[i],par);vs.push(F.f(p.x,p.y,p.d));}
-    var n=vs.length,a=vs[n-1],b=vs[n-2],c=vs[n-3];
-    if(vs.every(function(v){return !isFinite(v);})) return {kind:'undef',v:NaN,vs:vs};
-    if(!isFinite(a)||(Math.abs(a)>Math.abs(b)*2.5&&Math.abs(b)>Math.abs(c)*2.5&&Math.abs(a)>1e3))
-      return {kind:'div',v:a,vs:vs};
-    return {kind:'conv',v:a,vs:vs};
+  function lim1(F,P,par,sample){
+    const result=pathLimit(S1.f,S1.p,par);
+    if(sample){
+      result.vs=TS.map(t=>{
+        const p=P.pt(t,par);
+        return F.f(p.x,p.y,p.d);
+      });
+    }
+    return result;
   }
   var S1={f:'A',p:'lin',k:1};
-  function key1(){return S1.p==='varo'?'varo':S1.p;}
 
   function draw1(){
-    var F=F1[S1.f],P=P1[key1()],k=S1.k;
+    var F=F1[S1.f],P=P1[S1.p],k=S1.k;
     var spec=[],N=181,i;
+    var threshold=S1.f==='E'&&S1.p==='varo';
     for(i=0;i<N;i++){var pr=P.lo+(P.hi-P.lo)*i/(N-1);var L=lim1(F,P,pr);spec.push({p:pr,v:L.v,kind:L.kind});}
     var conv=spec.filter(function(s){return s.kind==='conv';}).map(function(s){return s.v;});
     var diverge=spec.some(function(s){return s.kind==='div';});
     var nUndef=spec.filter(function(s){return s.kind==='undef';}).length;
     if(!conv.length) conv=[0];
     var lo=Math.min.apply(null,conv),hi=Math.max.apply(null,conv);
-    var rawLo=lo,rawHi=hi;                       /* 报数用真实极值，lo/hi 下面会被加上绘图留白 */
-    /* 慢收敛路径的末项还带着可见余项，判"水平"要留出这点余量 */
-    var flat=!diverge&&(hi-lo)<=1e-3*(1+Math.abs(hi));
+    // m=3 恰好有独立的有限极限，均匀采样未必命中，单独标出。
+    if(threshold)hi=Math.max(hi,1);
+    var rawLo=lo,rawHi=hi;
+    var flat=!diverge&&hi===lo;
     if(hi-lo<1e-9){lo-=0.5;hi+=0.5;}
     var pad=(hi-lo)*0.15;lo-=pad;hi+=pad;
 
@@ -3572,7 +3573,15 @@ td.good{color:var(--green);font-weight:700}
     }
     if(cur.length>1)seg.push(cur);
     for(i=0;i<seg.length;i++) o+='<polyline points="'+seg[i].join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="2.4"/>';
-    var L=lim1(F,P,k), cx=CX+CW*(k-P.lo)/(P.hi-P.lo);
+    if(threshold){
+      const edge=CX+CW*(3-P.lo)/(P.hi-P.lo);
+      const yZero=CY+CH*hi/(hi-lo),yOne=CY+CH*(hi-1)/(hi-lo);
+      o+='<circle cx="'+edge+'" cy="'+yZero+'" r="3.5" fill="var(--card)" stroke="var(--accent)"/>';
+      o+='<circle cx="'+edge+'" cy="'+yOne+'" r="3.5" fill="var(--accent)"/>';
+      o+='<text x="'+(edge+9)+'" y="'+(yOne+3)+'" font-size="11" fill="var(--ink)">m = 3 时极限为 1</text>';
+      o+='<text x="'+(edge+12)+'" y="'+(CY+CH/2)+'" font-size="11" fill="var(--red)">m &gt; 3 时趋于 +∞</text>';
+    }
+    var L=lim1(F,P,k,true), cx=CX+CW*(k-P.lo)/(P.hi-P.lo);
     o+='<line x1="'+cx.toFixed(1)+'" y1="'+CY+'" x2="'+cx.toFixed(1)+'" y2="'+(CY+CH)+'" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 3"/>';
     if(isFinite(L.v)&&L.v>=lo&&L.v<=hi)
       o+='<circle cx="'+cx.toFixed(1)+'" cy="'+(CY+CH*(hi-L.v)/(hi-lo)).toFixed(1)+'" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="1.5"/>';
@@ -3582,13 +3591,13 @@ td.good{color:var(--green);font-weight:700}
     var rows='<tr><th>沿路径取 t →</th>';
     for(i=0;i<TS.length;i++) rows+='<th>'+TS[i].toExponential(0)+'</th>';
     rows+='</tr><tr><td>f 的值</td>';
-    for(i=0;i<L.vs.length;i++) rows+='<td>'+num(L.vs[i],5)+'</td>';
+    for(i=0;i<L.vs.length;i++) rows+='<td>'+(isFinite(L.vs[i])?num(L.vs[i],5):'无定义')+'</td>';
     rows+='</tr>';
     el('t1-tab').innerHTML=rows;
 
-    var lt={conv:num(L.v,5),div:'发散（|f| 无界增大）',undef:'该路径落在 f 的无定义集上'}[L.kind];
+    var lt={conv:'沿此路径的极限 ＝ '+num(L.v,5),div:'沿此路径趋于 +∞',undef:'此路径上函数无定义'}[L.kind];
     el('t1-say').innerHTML='当前：<b>f = '+F.n+'</b>（'+F.tag+'），路径 <b>'+P.name(k)+'</b>　⇒　'+
-      '沿此路径的极限 ＝ <b>'+lt+'</b>';
+      '<b>'+lt+'</b>';
     var note=nUndef?'　<span style="opacity:.75">（另有 '+nUndef+' 个参数使路径整条落在 f 的无定义集上，已排除）</span>':'';
     var V=el('t1-verdict');
     if(diverge){ V.className='verdict v-ok';
@@ -3601,7 +3610,7 @@ td.good{color:var(--green);font-weight:700}
       V.innerHTML='谱线<b>随参数变化</b>（极限值在 '+num(rawLo,4)+' 与 '+num(rawHi,4)+' 之间取遍）⇒ <b>二重极限不存在，当场否定</b>'+note; }
   }
   function sync1(){
-    var P=P1[key1()];
+    var P=P1[S1.p];
     el('t1-plab').textContent=P.lab;
     el('t1-kv').textContent=P.sym+' = '+num(S1.k,2);
     draw1();
@@ -3613,7 +3622,7 @@ td.good{color:var(--green);font-weight:700}
     [].forEach.call(el('t1-path').children,function(b){
       b.onclick=function(){[].forEach.call(el('t1-path').children,function(e){e.className='';});b.className='on';
         var p=b.getAttribute('data-p'); S1.p=(p==='var')?'varo':p;
-        var P=P1[key1()]; S1.k=P.dflt;
+        var P=P1[S1.p]; S1.k=P.dflt;
         var sl=el('t1-k'); sl.min=Math.round(P.lo*100); sl.max=Math.round(P.hi*100); sl.value=Math.round(P.dflt*100);
         sync1();};});
     el('t1-k').addEventListener('input',function(){ S1.k=parseFloat(this.value)/100; sync1(); });
@@ -3753,6 +3762,17 @@ td.good{color:var(--green);font-weight:700}
   }
 
   bind1(); bind2();
+  // 只接受已定义的示例。未指定的链接保留原来的函数和路径。
+  const example=new URLSearchParams(location.search).get('example');
+  if(example==='line'||example==='parabola'){
+    el('t1-fn').querySelector('[data-f=D]').click();
+    if(example==='parabola')el('t1-path').querySelector('[data-p=par]').click();
+  }else if(example==='critical'){
+    el('t1-fn').querySelector('[data-f=E]').click();
+    el('t1-path').querySelector('[data-p=var]').click();
+    el('t1-k').value=310;
+    el('t1-k').dispatchEvent(new Event('input'));
+  }
 })();
 </script>
 </div>
