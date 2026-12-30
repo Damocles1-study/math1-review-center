@@ -154,7 +154,8 @@ th{background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .dolinks a:hover{filter:brightness(.95)}
 .dolinks .note{color:var(--muted);font-size:.78rem;margin-top:6px}
 
-.katex{font-size:1.03em}
+/* 让 KaTeX 隐藏的 MathML 跟随对应公式定位，避免窄屏上撑宽整页。 */
+.katex{font-size:1.03em;position:relative}
 .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden}
 
 .outro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:36px}

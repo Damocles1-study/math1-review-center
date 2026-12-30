@@ -8,7 +8,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredClasses:['nokatex']})"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 /* ===== 本章专属：判敛分诊台 / 十二条自测 / 分界线实验台 / 求和机器 / 端点存亡台 / 延拓取值器 ===== */
 .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
@@ -88,6 +88,7 @@ table.dense{font-size:.84rem;min-width:440px}
 table.dense td{padding:5px 9px}
 @media (max-width:560px){ .ctl{gap:6px} .ctl label{min-width:100%} .dq{font-size:.72rem} .mantra{font-size:.94rem} }
 </style>
+<script defer src="../local-references.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -771,14 +772,14 @@ table.dense td{padding:5px 9px}
       <span style="color:var(--muted)">（部分和一律从 $n=2$ 起算，因为含 $\ln n$ 的项在 $n=1$ 处分母为零。）</span></div>
     <div class="ctl" id="ed-btns"></div>
     <div class="ctl">
-      <label>项数 $N=10^k$，$k$ =</label>
+      <label for="ed-k">求和上限 $N=10^k$，$k$ =</label>
       <input type="range" id="ed-k" min="1" max="6" step="1" value="3">
       <span class="val" id="ed-kv">10³</span>
     </div>
     <div class="dqwrap"><table class="dq" id="ed-tab"></table></div>
     <div class="say" id="ed-say"></div>
-    <div class="legend2">⚠️ <b>数值永远看不出对数型的发散</b>——$\sum\frac1{n\ln n}$ 加到 $10^6$ 项也才 3 点几，
-      比 $\sum\frac1{n^{1.01}}$ 的收敛值还小。<b>所以这类题只能靠积分判别法，不能靠"算几项看看"。</b>
+    <div class="legend2"><b>有限项求和不能证明收敛</b>——$\sum\frac1{n\ln n}$ 加到 $10^6$ 项也才 3 点几，
+      比 $\sum\frac1{n^{1.01}}$ 的收敛值还小。<b>所以这里用积分判别法判断敛散。</b>
       这也是本页所有敛散结论都由符号推导给出、只用数值做辅助展示的原因。</div>
   </div>
 
@@ -3611,9 +3612,9 @@ function SVG(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t)
     {k:'one', n:'g ≡ 1', tex:'\\sum\\frac1n', f:function(n){return 1;}, verdict:'发散', cls:'v-no',
      why:'调和级数本身，发散基准线。'},
     {k:'p01', n:'g = n^0.01', tex:'\\sum\\frac1{n^{1.01}}', f:function(n){return Math.pow(n,0.01);}, verdict:'收敛', cls:'v-ok',
-     why:'p 级数 p=1.01&gt;1 收敛。<b>但收敛得极慢</b>——数值上比发散的 Σ1/(n ln n) 还小。'},
+     why:'p 级数 p=1.01&gt;1 收敛。<b>收敛很慢。</b>同一个求和上限下，部分和也可能比发散的 Σ1/(n ln n) 大。'},
     {k:'nlogn', n:'g = ln n', tex:'\\sum\\frac1{n\\ln n}', f:function(n){return Math.log(n);}, verdict:'发散', cls:'v-no',
-     why:'积分判别法：∫dx/(x ln x)=ln(ln x) → ∞。<b>这是"最接近收敛的发散级数"。</b>'},
+     why:'积分判别法：∫dx/(x ln x)=ln(ln x) → ∞。<b>这是增长很慢的发散级数。</b>'},
     {k:'nlog2', n:'g = (ln n)²', tex:'\\sum\\frac1{n\\ln^2n}', f:function(n){return Math.log(n)*Math.log(n);}, verdict:'收敛', cls:'v-ok',
      why:'∫dx/(x ln²x) = −1/ln x 收敛。<b>q&gt;1 就救回来了</b>——这就是三分法的 p=1、q&gt;1 那一格。'},
     {k:'n1n', n:'g = n^(1/n)', tex:'\\sum\\frac1{n^{1+1/n}}', f:function(n){return Math.pow(n,1/n);}, verdict:'发散', cls:'v-no',
@@ -3623,7 +3624,7 @@ function SVG(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t)
   ];
   var cur='one';
   GS.forEach(function(g){
-    var b=document.createElement('button'); b.textContent=g.n;
+    var b=document.createElement('button'); b.textContent=g.n; b.dataset.series=g.k;
     b.onclick=function(){ cur=g.k; Array.prototype.forEach.call(btns.children,function(c){c.classList.remove('on');}); b.classList.add('on'); draw(); };
     btns.appendChild(b);
   });
@@ -3641,7 +3642,11 @@ function SVG(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t)
     say.innerHTML='<b>当前：'+g.n+'</b>　$'+g.tex+'$　—— <b>'+g.verdict+'</b>。'+g.why;
     K(say);
   }
-  kk.oninput=draw; draw();
+  kk.oninput=draw;
+  if(new URLSearchParams(location.search).get('example')==='log'){
+    kk.value=6;
+    btns.querySelector('[data-series=nlogn]').click();
+  }else draw();
 })();
 
 /* ============ 📋 十二条自测 ============ */

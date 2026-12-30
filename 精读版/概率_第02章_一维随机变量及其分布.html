@@ -8,7 +8,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredClasses:['nokatex']})"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 /* ===== 本章专属：三个交互模块 ===== */
 .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
@@ -39,12 +39,15 @@
 .rtab td.y{background:var(--green-soft);color:var(--green);font-weight:700}
 .rtab td.bad{background:var(--red-soft);color:var(--red);font-weight:700}
 .rtab td.mut{color:var(--muted)}
+#normal .ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr))}
+#normal .ctrl input[type=range]{min-width:76px;width:100%}
 .twocv{display:flex;flex-wrap:wrap;gap:14px}
 .twocv > div{flex:1 1 320px;min-width:0;text-align:center}
 .twocv canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:transparent}
 .twocv .cap{font-size:.76rem;color:var(--muted);margin-top:5px}
 @media (max-width:560px){ .ctrl label{width:100%} }
 </style>
+<script defer src="../local-references.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1019,7 +1022,7 @@
     <b>三件事请亲手拖一遍</b>：① 固定区间、拖 $\sigma$，复现<b>基 2.11</b>（面积单调减）；② 把区间设成关于 $\mu$ 对称，看右图区间自动变成 $[-k,k]$、读数自动显示 $2\Phi(k)-1$；③ 用预设"<b>强 2.9 三条曲线</b>"一次画出三个正态并比较 $[-2,2]$ 上的面积，把那道选择题<b>看</b>出来。
   </div>
 
-  <div class="tool">
+  <div class="tool" id="normal">
     <h4>🔔 正态标准化台 · 左右两图恒等面积</h4>
     <div class="hint">拖 $\mu,\sigma$ 与区间端点 $a,b$。左图是 $N(\mu,\sigma^2)$、右图是标准化后的 $N(0,1)$，阴影面积始终相等。读数区给出标准化后的端点、$\Phi$ 值与最终概率，并在区间对称时自动提示可用 $2\Phi(k)-1$ 的捷径。$\Phi$ 由 Abramowitz–Stegun 有理逼近计算，精度约 $10^{-7}$。</div>
     <div class="ctrl">
@@ -2152,6 +2155,9 @@ function axes(ctx,W,H,P,c){ ctx.strokeStyle=c; ctx.lineWidth=1; ctx.beginPath();
     b.onclick=()=>{ const v=b.dataset.nor.split(',').map(Number);
       G('n_mu').value=v[0]; G('n_sg').value=v[1]; G('n_a').value=v[2]; G('n_b').value=v[3]; upd(); };
   });
+  if(new URLSearchParams(location.search).get('example')==='normal'){
+    G('n_mu').value=2; G('n_sg').value=1.5; G('n_a').value=-1; G('n_b').value=3.5;
+  }
   upd();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',upd);
 })();

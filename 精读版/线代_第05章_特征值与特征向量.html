@@ -8,7 +8,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredClasses:['nokatex']})"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 /* ===== 本章专属：特征值一站台 / 相似变换几何演示器 / 谱分解权重台 ===== */
 .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;clear:both}
@@ -75,6 +75,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .ninegrid .cell.nec{border-left:3px solid var(--amber)} .ninegrid .cell.nec .hd{color:var(--amber)}
 .ninegrid .cell.neg{border-left:3px solid var(--red)} .ninegrid .cell.neg .hd{color:var(--red)}
 </style>
+<script defer src="../local-references.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -919,7 +920,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <a href="#eg-518">基 5.18</a> 那张"$x=Qy$ 正交旋转"图的动态版，也是 ch6 二次型化标准形的几何原型（<a href="线代_第06章_二次型.html#tool-conic">→ ch6 二次曲线主轴演示器</a>）。
     </div>
     <div class="stepbar">
-      <label>预设</label><select id="ge-preset"></select>
+      <label for="ge-preset">预设</label><select id="ge-preset"></select>
       <label style="margin-left:10px"><input type="checkbox" id="ge-snap"> 吸附到特征方向</label>
       <span class="cnt" id="ge-ang">—</span>
     </div>
@@ -3306,8 +3307,11 @@ const PRE1=[
   ];
   const sel=document.getElementById('ge-preset');
   PRE.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=p.t; sel.appendChild(o); });
-  let cur=0, x=[1,0.4];
-  const S=320, C=160, U=52;             // 画布尺寸、中心、单位像素
+  const example=new URLSearchParams(location.search).get('example');
+  let cur=example==='symmetric'?3:0, x=example==='symmetric'?[.7,.7]:[1,.4];
+  sel.value=String(cur);
+  if(example==='symmetric')document.getElementById('ge-snap').checked=true;
+  const S=320, C=160; let U=52, dragUnit=52;             // 画布尺寸、中心、单位像素
   const toPx=(v)=>[C+v[0]*U, C-v[1]*U];
 
   function eig2(M){
@@ -3335,11 +3339,15 @@ const PRE1=[
 
   function draw(){
     const M=PRE[cur].M, E=eig2(M);
+    // 行向量的长度是椭圆在该坐标轴上的最大投影。两图共用比例，给 Ax 标签留边。
+    const ax=mv(M,x);
+    U=Math.min(52,144/Math.max(Math.hypot(...M[0]),Math.hypot(...M[1])),
+      132/Math.max(Math.abs(ax[0]),Math.abs(ax[1])));
     // ---- 图1 ----
     let h='';
     h+='<defs><marker id="gmA" markerWidth="8" markerHeight="8" refX="7" refY="2.6" orient="auto"><path d="M0,0 L7,2.6 L0,5.2 z" fill="var(--red)"/></marker>'
      + '<marker id="gmB" markerWidth="8" markerHeight="8" refX="7" refY="2.6" orient="auto"><path d="M0,0 L7,2.6 L0,5.2 z" fill="var(--accent)"/></marker></defs>';
-    for(let g=-3;g<=3;g++){
+    for(let g=-Math.floor(C/U);g<=Math.floor(C/U);g++){
       const p=C+g*U;
       h+='<line x1="'+p+'" y1="0" x2="'+p+'" y2="'+S+'" stroke="var(--line)" stroke-width="'+(g===0?1.4:0.6)+'"/>';
       h+='<line x1="0" y1="'+p+'" x2="'+S+'" y2="'+p+'" stroke="var(--line)" stroke-width="'+(g===0?1.4:0.6)+'"/>';
@@ -3355,7 +3363,7 @@ const PRE1=[
         h+='<text x="'+(lp[0]+6)+'" y="'+(lp[1]-4)+'" fill="var(--green)" font-size="11" font-family="var(--sans)">λ='+d.lam.toFixed(2)+'</text>';
       });
     }
-    const ax=mv(M,x), P0=toPx([0,0]), Px=toPx(x), Pa=toPx(ax);
+    const P0=toPx([0,0]), Px=toPx(x), Pa=toPx(ax);
     h+='<line x1="'+P0[0]+'" y1="'+P0[1]+'" x2="'+Pa[0]+'" y2="'+Pa[1]+'" stroke="var(--red)" stroke-width="2.4" marker-end="url(#gmA)"/>';
     h+='<line x1="'+P0[0]+'" y1="'+P0[1]+'" x2="'+Px[0]+'" y2="'+Px[1]+'" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#gmB)"/>';
     h+='<circle cx="'+Px[0]+'" cy="'+Px[1]+'" r="6" fill="var(--accent)" opacity=".35"/>';
@@ -3381,7 +3389,7 @@ const PRE1=[
 
     // ---- 图2：单位圆 → 椭圆 ----
     let h2='';
-    for(let g=-3;g<=3;g++){
+    for(let g=-Math.floor(C/U);g<=Math.floor(C/U);g++){
       const p=C+g*U;
       h2+='<line x1="'+p+'" y1="0" x2="'+p+'" y2="'+S+'" stroke="var(--line)" stroke-width="'+(g===0?1.4:0.6)+'"/>';
       h2+='<line x1="0" y1="'+p+'" x2="'+S+'" y2="'+p+'" stroke="var(--line)" stroke-width="'+(g===0?1.4:0.6)+'"/>';
@@ -3408,8 +3416,9 @@ const PRE1=[
       });
     }
     svg2.innerHTML=h2;
-    let info='蓝虚线 = 单位圆，红色 = 它在 A 作用下的像。绿虚线是特征方向：<b>圆上落在绿线的那两点，被原地拉伸 λ 倍</b>（蓝点 → 红点）。';
-    if(E.real && Math.abs(M[0][1]-M[1][0])<1e-12) info+='<br><b>本例 A 实对称</b>：两条特征方向<b>互相垂直</b>，且恰好是椭圆的长短轴 —— 这就是「正交旋转」的几何含义（基 5.18 的配图）。';
+    let info='蓝虚线是单位圆，红线是它在 A 作用下的像。';
+    if(E.real)info+='绿虚线是特征方向，蓝点映到红点，长度按 |λ| 缩放，λ 为负时反向。';
+    if(E.real && Math.abs(M[0][1]-M[1][0])<1e-12) info+='<br><b>本例 A 实对称</b>：两条特征方向<b>互相垂直</b>，且恰好是椭圆的长短轴 —— 这就是「正交旋转」的几何含义。';
     else if(!E.real) info+='<br><b>本例没有实特征方向</b>：纯旋转把每个方向都转走了，圆变成圆但每个点都动了位置。';
     else if(E.defective) info+='<br><b>本例不可对角化</b>：二重特征值只带来<b>一条</b>特征方向，凑不出两个线性无关的特征向量（§六 九宫格）。';
     else info+='<br><b>本例非对称</b>：两条特征方向<b>不垂直</b>，所以只能用一般可逆阵 P 对角化，不能用正交阵 Q。';
@@ -3419,7 +3428,7 @@ const PRE1=[
     const r=svg1.getBoundingClientRect();
     const cx=(evt.touches?evt.touches[0].clientX:evt.clientX)-r.left;
     const cy=(evt.touches?evt.touches[0].clientY:evt.clientY)-r.top;
-    let vx=(cx/r.width*S-C)/U, vy=(C-cy/r.height*S)/U;
+    let vx=(cx/r.width*S-C)/dragUnit, vy=(C-cy/r.height*S)/dragUnit;
     if(document.getElementById('ge-snap').checked){
       const E=eig2(PRE[cur].M);
       if(E.real){
@@ -3434,7 +3443,7 @@ const PRE1=[
     x=[vx,vy]; draw();
   }
   let dragging=false;
-  svg1.addEventListener('pointerdown',e=>{ dragging=true; svg1.setPointerCapture(e.pointerId); pick(e); });
+  svg1.addEventListener('pointerdown',e=>{ dragging=true; dragUnit=U; svg1.setPointerCapture(e.pointerId); pick(e); });
   svg1.addEventListener('pointermove',e=>{ if(dragging) pick(e); });
   svg1.addEventListener('pointerup',e=>{ dragging=false; });
   svg1.addEventListener('pointercancel',()=>{ dragging=false; });
