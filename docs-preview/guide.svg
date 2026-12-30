@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408" role="img" aria-labelledby="title desc">
+<title id="title">沿两条路径检验二重极限</title>
+<desc id="desc">对函数 x²y/(x⁴+y²)，直线 y=x 与抛物线 y=x² 在趋近原点时分别给出 0 和 1/2。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Heiti SC, sans-serif">
+<rect x="0" y="0" width="1000" height="408" rx="20" fill="#f1f6f4" />
+<rect x="38" y="33" width="6" height="34" rx="3" fill="#b34f27" />
+<text x="60" y="61" fill="#163940" font-size="33" font-weight="700" text-anchor="start">同一个原点，两条路径，两种结果</text>
+<text x="960" y="58" fill="#49646b" font-size="18" font-weight="500" text-anchor="end">数学一 · 第 13 章  /  操作示意</text>
+<path d="M38 92H962" fill="none" stroke="#49646b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+<rect x="38" y="109" width="402" height="277" rx="12" fill="#ffffff" />
+<path d="M122 118V379" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M181.5 118V379" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M241 118V379" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M300.5 118V379" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M360 118V379" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M60 324.5H421" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M60 265H421" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M60 205.5H421" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M60 146H421" fill="none" stroke="#deece8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M58 265H421M241 375V119" fill="none" stroke="#728b91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(421 265) rotate(0)" d="M-11 -7L0 0L-11 7" fill="none" stroke="#728b91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(241 119) rotate(-90)" d="M-11 -7L0 0L-11 7" fill="none" stroke="#728b91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403" y="291" fill="#49646b" font-size="19" font-weight="400" text-anchor="start">x</text>
+<text x="255" y="135" fill="#49646b" font-size="19" font-weight="400" text-anchor="start">y</text>
+<path d="M143 363L372 134" fill="none" stroke="#006f73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M116.05 133.80L117.24 136.29L118.43 138.75L119.62 141.19L120.81 143.61L122.00 146.00L123.19 148.37L124.38 150.71L125.57 153.03L126.76 155.33L127.95 157.60L129.14 159.85L130.33 162.08L131.52 164.28L132.71 166.46L133.90 168.61L135.09 170.74L136.28 172.85L137.47 174.93L138.66 176.99L139.85 179.02L141.04 181.03L142.23 183.02L143.42 184.98L144.61 186.92L145.80 188.84L146.99 190.73L148.18 192.60L149.37 194.44L150.56 196.27L151.75 198.06L152.94 199.84L154.13 201.58L155.32 203.31L156.51 205.01L157.70 206.69L158.89 208.34L160.08 209.97L161.27 211.58L162.46 213.16L163.65 214.72L164.84 216.26L166.03 217.77L167.22 219.26L168.41 220.72L169.60 222.16L170.79 223.58L171.98 224.97L173.17 226.34L174.36 227.68L175.55 229.00L176.74 230.30L177.93 231.57L179.12 232.82L180.31 234.05L181.50 235.25L182.69 236.43L183.88 237.58L185.07 238.71L186.26 239.82L187.45 240.90L188.64 241.96L189.83 243.00L191.02 244.01L192.21 245.00L193.40 245.96L194.59 246.90L195.78 247.82L196.97 248.71L198.16 249.58L199.35 250.42L200.54 251.24L201.73 252.04L202.92 252.81L204.11 253.56L205.30 254.29L206.49 254.99L207.68 255.67L208.87 256.32L210.06 256.96L211.25 257.56L212.44 258.15L213.63 258.70L214.82 259.24L216.01 259.75L217.20 260.24L218.39 260.70L219.58 261.14L220.77 261.56L221.96 261.95L223.15 262.32L224.34 262.67L225.53 262.99L226.72 263.29L227.91 263.56L229.10 263.81L230.29 264.04L231.48 264.24L232.67 264.42L233.86 264.57L235.05 264.70L236.24 264.81L237.43 264.89L238.62 264.95L239.81 264.99L241.00 265.00L242.19 264.99L243.38 264.95L244.57 264.89L245.76 264.81L246.95 264.70L248.14 264.57L249.33 264.42L250.52 264.24L251.71 264.04L252.90 263.81L254.09 263.56L255.28 263.29L256.47 262.99L257.66 262.67L258.85 262.32L260.04 261.95L261.23 261.56L262.42 261.14L263.61 260.70L264.80 260.24L265.99 259.75L267.18 259.24L268.37 258.70L269.56 258.15L270.75 257.56L271.94 256.96L273.13 256.32L274.32 255.67L275.51 254.99L276.70 254.29L277.89 253.56L279.08 252.81L280.27 252.04L281.46 251.24L282.65 250.42L283.84 249.58L285.03 248.71L286.22 247.82L287.41 246.90L288.60 245.96L289.79 245.00L290.98 244.01L292.17 243.00L293.36 241.96L294.55 240.90L295.74 239.82L296.93 238.71L298.12 237.58L299.31 236.43L300.50 235.25L301.69 234.05L302.88 232.82L304.07 231.57L305.26 230.30L306.45 229.00L307.64 227.68L308.83 226.34L310.02 224.97L311.21 223.58L312.40 222.16L313.59 220.72L314.78 219.26L315.97 217.77L317.16 216.26L318.35 214.72L319.54 213.16L320.73 211.58L321.92 209.97L323.11 208.34L324.30 206.69L325.49 205.01L326.68 203.31L327.87 201.58L329.06 199.84L330.25 198.06L331.44 196.27L332.63 194.44L333.82 192.60L335.01 190.73L336.20 188.84L337.39 186.92L338.58 184.98L339.77 183.02L340.96 181.03L342.15 179.02L343.34 176.99L344.53 174.93L345.72 172.85L346.91 170.74L348.10 168.61L349.29 166.46L350.48 164.28L351.67 162.08L352.86 159.85L354.05 157.60L355.24 155.33L356.43 153.03L357.62 150.71L358.81 148.37L360.00 146.00L361.19 143.61L362.38 141.19L363.57 138.75L364.76 136.29L365.95 133.80" fill="none" stroke="#b34f27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="241" cy="265" r="9" fill="#163940"/>
+<circle cx="241" cy="265" r="5" fill="white"/>
+<text x="251" y="291" fill="#163940" font-size="18" font-weight="600" text-anchor="start">O</text>
+<text x="58" y="139" fill="#b34f27" font-size="20" font-weight="600" text-anchor="start">y = x²</text>
+<text x="365" y="123" fill="#006f73" font-size="19" font-weight="600" text-anchor="middle">y = x</text>
+<text x="477" y="145" fill="#163940" font-size="28" font-weight="600" text-anchor="start">f(x, y) = x²y / (x⁴ + y²)</text>
+<path d="M478 190H510" fill="none" stroke="#006f73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="525" y="198" fill="#006f73" font-size="22" font-weight="600" text-anchor="start">沿直线 y = x</text>
+<text x="938" y="198" fill="#163940" font-size="23" font-weight="500" text-anchor="end">x / (x² + 1) → 0</text>
+<path d="M478 240H510" fill="none" stroke="#b34f27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="525" y="248" fill="#b34f27" font-size="22" font-weight="600" text-anchor="start">沿抛物线 y = x²</text>
+<text x="938" y="248" fill="#163940" font-size="23" font-weight="500" text-anchor="end">x⁴ / (2x⁴) = 1/2</text>
+<rect x="475" y="278" width="482" height="56" rx="10" fill="#daebe5" />
+<text x="495" y="315" fill="#163940" font-size="22" font-weight="700" text-anchor="start">两条路径极限不同，二重极限不存在。</text>
+<text x="478" y="371" fill="#49646b" font-size="21" font-weight="400" text-anchor="start">试一试，选 D 项，换路径，保持 k = 1。</text>
+</g>
+</svg>
